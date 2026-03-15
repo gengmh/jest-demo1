@@ -136,7 +136,7 @@ module.exports = {
   // setupFiles: [],
 
   // A list of paths to modules that run some code to configure or set up the testing framework before each test
-  // setupFilesAfterEnv: [],
+  setupFilesAfterEnv: ['<rootDir>/setup-jquery.js'],
 
   // A list of paths to snapshot serializer modules Jest should use for snapshot testing
   // 给定快照序列化器，例如 vue 文件需要使用 vue 的序列化器
@@ -145,10 +145,12 @@ module.exports = {
   ],
 
   // The test environment that will be used for testing
-  // testEnvironment: "jest-environment-jsdom",
+  testEnvironment: "jsdom",
 
   // Options that will be passed to the testEnvironment
-  // testEnvironmentOptions: {},
+  testEnvironmentOptions: {
+    url: 'http://localhost/',
+  },
 
   // Adds a location field to test results
   // testLocationInResults: false,
